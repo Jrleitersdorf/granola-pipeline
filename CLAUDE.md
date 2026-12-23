@@ -20,8 +20,7 @@ src/
     folder_cache.py    — persistent cache of discovered folders (.folders.json)
     sync.py            — sync logic: fetch → convert → write
 frontend/              — React + Vite + Tailwind GUI (V2.1); built into src/granola_sync/_frontend/
-tests/
-  __init__.py          — placeholder; add test files here
+tests/                 — pytest suite, one test_<module>.py per module
 pyproject.toml         — build config + entry points
 config.example.json    — copy to config.json and fill in
 ```
