@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { waitForBridge } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 import { Card, CardTitle, CardSubtitle } from "../../components/Card";
 
@@ -30,8 +31,8 @@ export function NewMappingDialog({ onClose }: { onClose: () => void }) {
       setMappings(refreshed);
       showToast("info", `Mapped ${folder.name} → ${localPath}`);
       onClose();
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     } finally {
       setBusy(false);
     }

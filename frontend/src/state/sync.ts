@@ -1,4 +1,6 @@
+import type { StateCreator } from "zustand";
 import type { SyncEvent } from "../api";
+import type { Store } from "./index";
 
 export interface SyncSlice {
   syncId: string | null;
@@ -10,13 +12,13 @@ export interface SyncSlice {
   clearLog: () => void;
 }
 
-export const createSyncSlice = (set: any): SyncSlice => ({
+export const createSyncSlice: StateCreator<Store, [], [], SyncSlice> = (set) => ({
   syncId: null,
   running: false,
   events: [],
   startSync: (id) => set({ syncId: id, running: true, events: [] }),
   appendEvent: (event) =>
-    set((s: any) => ({ events: [...s.events, event].slice(-500) })),
+    set((s) => ({ events: [...s.events, event].slice(-500) })),
   endSync: () => set({ running: false, syncId: null }),
   clearLog: () => set({ events: [] }),
 });

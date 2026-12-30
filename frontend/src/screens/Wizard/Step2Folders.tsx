@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { waitForBridge } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 
 export function Step2Folders() {
@@ -14,8 +15,8 @@ export function Step2Folders() {
         const api = await waitForBridge();
         const cache = await api.refresh_folders();
         setFolders(cache.folders, cache.refreshed_at);
-      } catch (e: any) {
-        showToast("error", String(e?.message ?? e));
+      } catch (e) {
+        showToast("error", errorMessage(e));
       } finally {
         setLoading(false);
       }
@@ -28,7 +29,7 @@ export function Step2Folders() {
     // separate slice). Step 3 reads `__wizardPickedFolderId`. Write it
     // synchronously here — an effect would not fire because this component
     // unmounts in the same commit as `setWizardStep(3)`.
-    (window as any).__wizardPickedFolderId = pickedId;
+    window.__wizardPickedFolderId = pickedId;
     setWizardStep(3);
   }
 

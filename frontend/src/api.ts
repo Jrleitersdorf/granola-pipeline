@@ -60,6 +60,8 @@ declare global {
   interface Window {
     pywebview?: { api: PywebviewApi };
     granolaSync?: { onSyncProgress: (event: SyncEvent) => void };
+    /** Folder picked in wizard step 2, read by step 3. */
+    __wizardPickedFolderId?: string;
   }
 }
 

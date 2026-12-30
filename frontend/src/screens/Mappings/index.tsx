@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { waitForBridge, type Mapping } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 import { NewMappingDialog } from "./NewMappingDialog";
 import { ConfigPopover } from "./ConfigPopover";
@@ -20,7 +21,7 @@ export function MappingsTab() {
     waitForBridge()
       .then((api) => api.list_mappings())
       .then(setMappings)
-      .catch((e) => showToast("error", String(e?.message ?? e)));
+      .catch((e) => showToast("error", errorMessage(e)));
   }, [setMappings, showToast]);
 
   const mappedFolderIds = new Set(mappings.map((m) => m.folder_id));
