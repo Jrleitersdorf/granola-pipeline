@@ -8,9 +8,9 @@ export type { Tab } from "./ui";
 
 export type Store = SetupSlice & MappingsSlice & SyncSlice & UISlice;
 
-export const useStore = create<Store>()((set) => ({
-  ...createSetupSlice(set),
-  ...createMappingsSlice(set),
-  ...createSyncSlice(set),
-  ...createUISlice(set),
+export const useStore = create<Store>()((...args) => ({
+  ...createSetupSlice(...args),
+  ...createMappingsSlice(...args),
+  ...createSyncSlice(...args),
+  ...createUISlice(...args),
 }));

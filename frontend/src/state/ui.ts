@@ -1,3 +1,6 @@
+import type { StateCreator } from "zustand";
+import type { Store } from "./index";
+
 export type Tab = "setup" | "mappings" | "sync";
 
 export interface UISlice {
@@ -10,7 +13,7 @@ export interface UISlice {
   clearToast: () => void;
 }
 
-export const createUISlice = (set: any): UISlice => ({
+export const createUISlice: StateCreator<Store, [], [], UISlice> = (set) => ({
   currentTab: "setup",
   wizardStep: null,
   toast: null,

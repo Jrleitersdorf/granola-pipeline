@@ -1,4 +1,6 @@
+import type { StateCreator } from "zustand";
 import type { Folder } from "../api";
+import type { Store } from "./index";
 
 export interface SetupSlice {
   apiKey: string | null;
@@ -8,7 +10,7 @@ export interface SetupSlice {
   setFolders: (folders: Folder[], refreshedAt: string | null) => void;
 }
 
-export const createSetupSlice = (set: any): SetupSlice => ({
+export const createSetupSlice: StateCreator<Store, [], [], SetupSlice> = (set) => ({
   apiKey: null,
   folders: [],
   foldersRefreshedAt: null,
