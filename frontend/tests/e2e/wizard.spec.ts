@@ -40,7 +40,9 @@ test("wizard happy path: key → folder → mapping → done", async ({ page }) 
   await page.getByRole("button", { name: /continue/i }).click();
 
   // Step 2: Folders
-  await expect(page.getByText(/Found 2 folders/i)).toBeVisible({ timeout: 5000 });
+  await expect(page.getByText(/Found 2 folders/i)).toBeVisible({
+    timeout: 5000,
+  });
   await page.getByRole("button", { name: "CS101 Lectures" }).click();
   await page.getByRole("button", { name: /continue/i }).click();
 

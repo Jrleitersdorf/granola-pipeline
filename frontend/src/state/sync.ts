@@ -12,7 +12,9 @@ export interface SyncSlice {
   clearLog: () => void;
 }
 
-export const createSyncSlice: StateCreator<Store, [], [], SyncSlice> = (set) => ({
+export const createSyncSlice: StateCreator<Store, [], [], SyncSlice> = (
+  set,
+) => ({
   syncId: null,
   running: false,
   events: [],

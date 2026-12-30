@@ -61,7 +61,9 @@ export function MappingsTab() {
       {/* Arrows column */}
       <div className="w-6 flex flex-col pt-7 gap-1.5 items-center text-accent text-[12px]">
         {mappings.map((m) => (
-          <div key={m.folder_id} className="h-7 flex items-center">→</div>
+          <div key={m.folder_id} className="h-7 flex items-center">
+            →
+          </div>
         ))}
       </div>
 
@@ -77,20 +79,21 @@ export function MappingsTab() {
           >
             <div className="flex-1 flex flex-col">
               <span>{m.local_path}</span>
-              <span className="text-[9px] text-faint">{EXTRACT_LABELS[m.extract]}</span>
+              <span className="text-[9px] text-faint">
+                {EXTRACT_LABELS[m.extract]}
+              </span>
             </div>
             <button
               className="text-faint hover:text-[color:var(--text)] text-[11px]"
-              onClick={() => setOpenConfig(openConfig === m.folder_id ? null : m.folder_id)}
+              onClick={() =>
+                setOpenConfig(openConfig === m.folder_id ? null : m.folder_id)
+              }
               aria-label="Configure mapping"
             >
               ⚙
             </button>
             {openConfig === m.folder_id && (
-              <ConfigPopover
-                mapping={m}
-                onClose={() => setOpenConfig(null)}
-              />
+              <ConfigPopover mapping={m} onClose={() => setOpenConfig(null)} />
             )}
           </div>
         ))}

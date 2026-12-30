@@ -7,9 +7,14 @@ import { Card, CardTitle, CardSubtitle } from "../../components/Card";
 
 function eventLine(e: SyncEvent): { color: string; text: string } | null {
   if (e.type === "note") {
-    if (e.status === "written") return { color: "text-success", text: `✓ Written: ${e.title}` };
-    if (e.status === "skipped") return { color: "text-faint",   text: `○ Skipped: ${e.title}` };
-    return { color: "text-error", text: `✗ Error: ${e.title} — ${e.error ?? ""}` };
+    if (e.status === "written")
+      return { color: "text-success", text: `✓ Written: ${e.title}` };
+    if (e.status === "skipped")
+      return { color: "text-faint", text: `○ Skipped: ${e.title}` };
+    return {
+      color: "text-error",
+      text: `✗ Error: ${e.title} — ${e.error ?? ""}`,
+    };
   }
   if (e.type === "folder_done") {
     return {
@@ -27,7 +32,8 @@ function eventLine(e: SyncEvent): { color: string; text: string } | null {
 }
 
 export function SyncTab() {
-  const { running, events, syncId, startSync, clearLog, showToast } = useStore();
+  const { running, events, syncId, startSync, clearLog, showToast } =
+    useStore();
   const [dryRunResult, setDryRunResult] = useState<string | null>(null);
 
   async function dryRun() {
@@ -71,11 +77,17 @@ export function SyncTab() {
             Dry run
           </Button>
           {running ? (
-            <Button variant="danger" onClick={cancel}>Cancel sync</Button>
+            <Button variant="danger" onClick={cancel}>
+              Cancel sync
+            </Button>
           ) : (
             <Button onClick={runSync}>Sync now</Button>
           )}
-          <Button variant="ghost" onClick={clearLog} disabled={events.length === 0}>
+          <Button
+            variant="ghost"
+            onClick={clearLog}
+            disabled={events.length === 0}
+          >
             Clear log
           </Button>
         </div>
@@ -93,7 +105,11 @@ export function SyncTab() {
             events.map((e, i) => {
               const line = eventLine(e);
               if (!line) return null;
-              return <div key={i} className={line.color}>{line.text}</div>;
+              return (
+                <div key={i} className={line.color}>
+                  {line.text}
+                </div>
+              );
             })
           )}
         </div>

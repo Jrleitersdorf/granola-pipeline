@@ -23,7 +23,13 @@ export function Wizard() {
 
       <p className="text-[10px] uppercase tracking-wider text-accent font-semibold mb-3">
         Step {step} of 4 ·{" "}
-        {step === 1 ? "Connect" : step === 2 ? "Discover" : step === 3 ? "Map" : "Ready"}
+        {step === 1
+          ? "Connect"
+          : step === 2
+            ? "Discover"
+            : step === 3
+              ? "Map"
+              : "Ready"}
       </p>
 
       <div className="w-full max-w-[340px]">

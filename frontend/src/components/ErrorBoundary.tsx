@@ -5,7 +5,9 @@ export class ErrorBoundary extends Component<
   { error: Error | null }
 > {
   state = { error: null as Error | null };
-  static getDerivedStateFromError(error: Error) { return { error }; }
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
 
   render() {
     if (this.state.error) {

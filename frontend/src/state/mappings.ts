@@ -7,7 +7,9 @@ export interface MappingsSlice {
   setMappings: (mappings: Mapping[]) => void;
 }
 
-export const createMappingsSlice: StateCreator<Store, [], [], MappingsSlice> = (set) => ({
+export const createMappingsSlice: StateCreator<Store, [], [], MappingsSlice> = (
+  set,
+) => ({
   mappings: [],
   setMappings: (mappings) => set({ mappings }),
 });

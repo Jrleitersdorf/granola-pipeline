@@ -20,7 +20,7 @@ export function TabStrip() {
             "px-3 py-2.5 text-[12px] transition-colors",
             currentTab === t.id
               ? "text-[color:var(--text)] border-b-[1.5px] border-accent font-medium"
-              : "text-[color:var(--text-muted)] hover:text-[color:var(--text)]"
+              : "text-[color:var(--text-muted)] hover:text-[color:var(--text)]",
           )}
         >
           {t.label}

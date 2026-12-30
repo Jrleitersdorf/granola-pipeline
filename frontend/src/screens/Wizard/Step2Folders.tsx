@@ -53,9 +53,11 @@ export function Step2Folders() {
               key={f.id}
               onClick={() => setPickedId(f.id)}
               className={`text-left bg-surface border rounded-[5px] px-3 py-1.5 text-[11px] transition-colors
-                ${pickedId === f.id
-                  ? "border-[color:var(--border-accent)] text-[color:var(--text)]"
-                  : "border-border text-muted hover:text-[color:var(--text)]"}`}
+                ${
+                  pickedId === f.id
+                    ? "border-[color:var(--border-accent)] text-[color:var(--text)]"
+                    : "border-border text-muted hover:text-[color:var(--text)]"
+                }`}
             >
               {f.name}
             </button>
@@ -64,8 +66,12 @@ export function Step2Folders() {
       </div>
 
       <div className="flex gap-2 justify-center">
-        <Button variant="secondary" onClick={() => setWizardStep(1)}>Back</Button>
-        <Button onClick={next} disabled={!pickedId}>Continue →</Button>
+        <Button variant="secondary" onClick={() => setWizardStep(1)}>
+          Back
+        </Button>
+        <Button onClick={next} disabled={!pickedId}>
+          Continue →
+        </Button>
       </div>
     </div>
   );

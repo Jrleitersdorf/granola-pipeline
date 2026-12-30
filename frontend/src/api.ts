@@ -30,13 +30,33 @@ export type DryRunResult = {
 };
 
 export type SyncEvent =
-  | { type: "note"; sync_id: string; folder_id: string;
-      status: "written" | "skipped" | "error"; note_id: string;
-      title: string; file_path?: string; error?: string }
-  | { type: "folder_done"; sync_id: string; folder_id: string;
-      folder_name: string; written: number; skipped: number; errors: number }
-  | { type: "done"; sync_id: string; written: number; skipped: number;
-      errors: number; elapsed_ms: number }
+  | {
+      type: "note";
+      sync_id: string;
+      folder_id: string;
+      status: "written" | "skipped" | "error";
+      note_id: string;
+      title: string;
+      file_path?: string;
+      error?: string;
+    }
+  | {
+      type: "folder_done";
+      sync_id: string;
+      folder_id: string;
+      folder_name: string;
+      written: number;
+      skipped: number;
+      errors: number;
+    }
+  | {
+      type: "done";
+      sync_id: string;
+      written: number;
+      skipped: number;
+      errors: number;
+      elapsed_ms: number;
+    }
   | { type: "error"; sync_id: string; message: string };
 
 export interface PywebviewApi {
@@ -46,8 +66,12 @@ export interface PywebviewApi {
   load_cached_folders(): Promise<FolderCache>;
   refresh_folders(): Promise<FolderCache>;
   list_mappings(): Promise<Mapping[]>;
-  create_mapping(folder_id: string, folder_name: string,
-                 local_path: string, extract?: Mapping["extract"]): Promise<Mapping>;
+  create_mapping(
+    folder_id: string,
+    folder_name: string,
+    local_path: string,
+    extract?: Mapping["extract"],
+  ): Promise<Mapping>;
   update_mapping(folder_id: string, fields: Partial<Mapping>): Promise<Mapping>;
   delete_mapping(folder_id: string): Promise<boolean>;
   pick_folder(title?: string): Promise<string | null>;

@@ -5,8 +5,8 @@ import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 
 const OPTIONS: { value: Mapping["extract"]; label: string }[] = [
-  { value: "both",       label: "Both (notes + transcript)" },
-  { value: "ai_notes",   label: "AI notes only" },
+  { value: "both", label: "Both (notes + transcript)" },
+  { value: "ai_notes", label: "AI notes only" },
   { value: "transcript", label: "Transcript only" },
 ];
 
@@ -89,7 +89,12 @@ export function ConfigPopover({
         ))}
       </div>
       <div className="border-t border-border pt-2">
-        <Button variant="danger" onClick={remove} disabled={busy} className="w-full">
+        <Button
+          variant="danger"
+          onClick={remove}
+          disabled={busy}
+          className="w-full"
+        >
           Delete mapping
         </Button>
       </div>

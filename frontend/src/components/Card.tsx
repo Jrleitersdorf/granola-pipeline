@@ -7,13 +7,16 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
       {...props}
       className={cn(
         "rounded-[10px] border border-border bg-elevated p-4",
-        className
+        className,
       )}
     />
   );
 }
 
-export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
+export function CardTitle({
+  className,
+  ...props
+}: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
       {...props}
@@ -22,7 +25,10 @@ export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingEle
   );
 }
 
-export function CardSubtitle({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
+export function CardSubtitle({
+  className,
+  ...props
+}: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p {...props} className={cn("text-[11px] text-muted mb-3", className)} />
   );

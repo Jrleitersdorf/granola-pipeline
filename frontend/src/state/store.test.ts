@@ -5,10 +5,16 @@ describe("useStore", () => {
   beforeEach(() => {
     // Reset store between tests
     useStore.setState({
-      apiKey: null, folders: [], foldersRefreshedAt: null,
+      apiKey: null,
+      folders: [],
+      foldersRefreshedAt: null,
       mappings: [],
-      syncId: null, running: false, events: [],
-      currentTab: "setup", wizardStep: null, toast: null,
+      syncId: null,
+      running: false,
+      events: [],
+      currentTab: "setup",
+      wizardStep: null,
+      toast: null,
     });
   });
 
@@ -20,8 +26,14 @@ describe("useStore", () => {
   it("appendEvent caps log at 500 entries", () => {
     const { appendEvent } = useStore.getState();
     for (let i = 0; i < 510; i++) {
-      appendEvent({ type: "note", sync_id: "x", folder_id: "f", status: "written",
-                    note_id: `n${i}`, title: `T${i}` });
+      appendEvent({
+        type: "note",
+        sync_id: "x",
+        folder_id: "f",
+        status: "written",
+        note_id: `n${i}`,
+        title: `T${i}`,
+      });
     }
     expect(useStore.getState().events.length).toBe(500);
   });
