@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { waitForBridge } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Card, CardTitle, CardSubtitle } from "../../components/Card";
 import { Button } from "../../components/Button";
 import { Input } from "../../components/Input";
@@ -38,8 +39,8 @@ export function SetupTab() {
       const api = await waitForBridge();
       const cache = await api.refresh_folders();
       setFolders(cache.folders, cache.refreshed_at);
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     } finally {
       setRefreshing(false);
     }

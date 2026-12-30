@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { waitForBridge } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 
 export function Step3Mapping() {
   const { folders, setMappings, setWizardStep, showToast } = useStore();
-  const pickedId: string | null = (window as any).__wizardPickedFolderId ?? null;
+  const pickedId: string | null = window.__wizardPickedFolderId ?? null;
   const folder = folders.find((f) => f.id === pickedId);
   const [localPath, setLocalPath] = useState<string>("");
   const [busy, setBusy] = useState(false);
@@ -25,8 +26,8 @@ export function Step3Mapping() {
       const refreshed = await api.list_mappings();
       setMappings(refreshed);
       setWizardStep(4);
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     } finally {
       setBusy(false);
     }

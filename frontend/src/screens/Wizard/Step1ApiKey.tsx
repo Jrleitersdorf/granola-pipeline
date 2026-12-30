@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { waitForBridge } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 import { Input } from "../../components/Input";
 
@@ -17,8 +18,8 @@ export function Step1ApiKey() {
       await api.set_api_key(key.trim());
       setApiKey(key.trim());
       setWizardStep(2);
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     } finally {
       setBusy(false);
     }

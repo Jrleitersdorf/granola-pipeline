@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { waitForBridge, type Mapping } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 
 const OPTIONS: { value: Mapping["extract"]; label: string }[] = [
@@ -37,8 +38,8 @@ export function ConfigPopover({
       await api.update_mapping(mapping.folder_id, { extract: newValue });
       const refreshed = await api.list_mappings();
       setMappings(refreshed);
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -53,8 +54,8 @@ export function ConfigPopover({
       const refreshed = await api.list_mappings();
       setMappings(refreshed);
       onClose();
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     } finally {
       setBusy(false);
     }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { waitForBridge, type SyncEvent } from "../../api";
 import { useStore } from "../../state";
+import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 import { Card, CardTitle, CardSubtitle } from "../../components/Card";
 
@@ -36,8 +37,8 @@ export function SyncTab() {
       const w = results.reduce((s, r) => s + r.written, 0);
       const k = results.reduce((s, r) => s + r.skipped, 0);
       setDryRunResult(`${w} would be written, ${k} already up-to-date`);
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     }
   }
 
@@ -47,8 +48,8 @@ export function SyncTab() {
       const api = await waitForBridge();
       const id = await api.start_sync();
       startSync(id);
-    } catch (e: any) {
-      showToast("error", String(e?.message ?? e));
+    } catch (e) {
+      showToast("error", errorMessage(e));
     }
   }
 
