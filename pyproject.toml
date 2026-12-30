@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "ruff~=0.17.8"]
 
 [project.gui-scripts]
 granola-sync = "granola_sync.gui:main"
@@ -28,3 +28,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 granola_sync = ["_frontend/**/*"]
+
+[tool.ruff]
+# Ruff also formats code blocks in Markdown; the docs are not code.
+extend-exclude = ["*.md"]
