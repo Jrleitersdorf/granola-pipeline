@@ -130,6 +130,8 @@ python -m granola_sync --frontend-url URL         # dev — load frontend from a
 
 The React frontend lives in `frontend/`. For development: `cd frontend && npm run dev` then `python -m granola_sync --frontend-url http://localhost:5173`. For a bundled run: `make build` (compiles the frontend into `src/granola_sync/_frontend/`) then `python -m granola_sync`.
 
+Lint and format: `ruff check .` and `ruff format .` from the root for Python, `npm run lint` and `npm run format` in `frontend/` for TypeScript.
+
 ## Setup
 
 ```bash
