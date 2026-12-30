@@ -27,7 +27,9 @@ export function Step1ApiKey() {
 
   return (
     <div className="text-center">
-      <h2 className="text-[16px] font-semibold mb-1">Paste your Granola API key</h2>
+      <h2 className="text-[16px] font-semibold mb-1">
+        Paste your Granola API key
+      </h2>
       <p className="text-muted text-[11px] mb-5">
         Granola desktop → Settings → API → Create new key.
       </p>

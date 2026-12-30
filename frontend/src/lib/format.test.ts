@@ -2,8 +2,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { formatRelativeTime } from "./format";
 
 describe("formatRelativeTime", () => {
-  beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date("2026-06-03T12:00:00Z")); });
-  afterEach(() => { vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-06-03T12:00:00Z"));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it("returns 'never' for null", () => {
     expect(formatRelativeTime(null)).toBe("never");

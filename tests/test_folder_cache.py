@@ -1,4 +1,5 @@
 """Tests for src/granola_sync/folder_cache.py"""
+
 import json
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -20,6 +21,7 @@ def cache_file(tmp_path):
 # ---------------------------------------------------------------------------
 # load_folder_cache
 # ---------------------------------------------------------------------------
+
 
 def test_load_returns_empty_when_missing(cache_file):
     result = load_folder_cache(cache_file)
@@ -43,6 +45,7 @@ def test_load_returns_empty_when_missing_keys(cache_file):
 # ---------------------------------------------------------------------------
 # save_folder_cache + round-trip
 # ---------------------------------------------------------------------------
+
 
 def test_save_writes_folders_and_timestamp(cache_file):
     folders = [
@@ -74,12 +77,15 @@ def test_save_creates_parent_dirs(tmp_path):
 def test_save_overwrites_existing_cache(cache_file):
     save_folder_cache([{"id": "fol_old", "name": "Old"}], cache_file)
     save_folder_cache([{"id": "fol_new", "name": "New"}], cache_file)
-    assert load_folder_cache(cache_file)["folders"] == [{"id": "fol_new", "name": "New"}]
+    assert load_folder_cache(cache_file)["folders"] == [
+        {"id": "fol_new", "name": "New"}
+    ]
 
 
 # ---------------------------------------------------------------------------
 # refresh_folder_cache
 # ---------------------------------------------------------------------------
+
 
 def test_refresh_calls_client_and_saves(cache_file):
     folders = [{"id": "fol_x", "object": "folder", "name": "CS101"}]
@@ -105,4 +111,6 @@ def test_refresh_propagates_client_errors(cache_file):
         refresh_folder_cache(client, cache_file)
 
     # Existing cache is preserved
-    assert load_folder_cache(cache_file)["folders"] == [{"id": "fol_old", "name": "Old"}]
+    assert load_folder_cache(cache_file)["folders"] == [
+        {"id": "fol_old", "name": "Old"}
+    ]

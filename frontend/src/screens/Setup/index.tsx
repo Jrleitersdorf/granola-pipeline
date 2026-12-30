@@ -8,7 +8,14 @@ import { Input } from "../../components/Input";
 import { formatRelativeTime } from "../../lib/format";
 
 export function SetupTab() {
-  const { apiKey, folders, foldersRefreshedAt, setApiKey, setFolders, showToast } = useStore();
+  const {
+    apiKey,
+    folders,
+    foldersRefreshedAt,
+    setApiKey,
+    setFolders,
+    showToast,
+  } = useStore();
   const [keyDraft, setKeyDraft] = useState(apiKey ?? "");
   const [showKey, setShowKey] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -51,7 +58,8 @@ export function SetupTab() {
       <Card>
         <CardTitle>Granola API key</CardTitle>
         <CardSubtitle>
-          Get yours from the Granola desktop app → Settings → API → Create new key.
+          Get yours from the Granola desktop app → Settings → API → Create new
+          key.
         </CardSubtitle>
         <div className="flex gap-2">
           <Input
@@ -79,7 +87,8 @@ export function SetupTab() {
           </Button>
         </div>
         <CardSubtitle>
-          {folders.length} folder(s) · refreshed {formatRelativeTime(foldersRefreshedAt)}
+          {folders.length} folder(s) · refreshed{" "}
+          {formatRelativeTime(foldersRefreshedAt)}
         </CardSubtitle>
         <div className="flex flex-col gap-1 max-h-[280px] overflow-auto pr-1">
           {folders.length === 0 ? (

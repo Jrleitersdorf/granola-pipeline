@@ -5,7 +5,8 @@ import { errorMessage } from "../../lib/errors";
 import { Button } from "../../components/Button";
 
 export function Step4Done() {
-  const { mappings, setWizardStep, setTab, startSync, clearLog, showToast } = useStore();
+  const { mappings, setWizardStep, setTab, startSync, clearLog, showToast } =
+    useStore();
   const [busy, setBusy] = useState(false);
 
   function finish() {

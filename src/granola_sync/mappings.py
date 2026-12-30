@@ -46,6 +46,7 @@ def _normalize_mapping(m: dict) -> dict:
 # Internal helpers
 # ------------------------------------------------------------------
 
+
 def _load(config_path: str) -> dict:
     if not os.path.exists(config_path):
         return {"mappings": []}
@@ -73,6 +74,7 @@ def _find_index(mappings: list[dict], folder_id: str) -> int | None:
 # ------------------------------------------------------------------
 # Public CRUD API
 # ------------------------------------------------------------------
+
 
 def create_mapping(
     folder_id: str,
@@ -163,9 +165,7 @@ def update_mapping(
     return _normalize_mapping(dict(data["mappings"][idx]))
 
 
-def delete_mapping(
-    folder_id: str, *, config_path: str = _DEFAULT_CONFIG_PATH
-) -> bool:
+def delete_mapping(folder_id: str, *, config_path: str = _DEFAULT_CONFIG_PATH) -> bool:
     """
     Remove the mapping for ``folder_id``.
 
@@ -183,6 +183,7 @@ def delete_mapping(
 # ------------------------------------------------------------------
 # API key helpers (stored in the same config file)
 # ------------------------------------------------------------------
+
 
 def get_api_key(*, config_path: str = _DEFAULT_CONFIG_PATH) -> str | None:
     """Return the stored Granola API key, or ``None``."""

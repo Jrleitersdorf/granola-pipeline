@@ -10,10 +10,13 @@ export interface SetupSlice {
   setFolders: (folders: Folder[], refreshedAt: string | null) => void;
 }
 
-export const createSetupSlice: StateCreator<Store, [], [], SetupSlice> = (set) => ({
+export const createSetupSlice: StateCreator<Store, [], [], SetupSlice> = (
+  set,
+) => ({
   apiKey: null,
   folders: [],
   foldersRefreshedAt: null,
   setApiKey: (apiKey) => set({ apiKey }),
-  setFolders: (folders, foldersRefreshedAt) => set({ folders, foldersRefreshedAt }),
+  setFolders: (folders, foldersRefreshedAt) =>
+    set({ folders, foldersRefreshedAt }),
 });

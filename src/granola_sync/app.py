@@ -41,8 +41,8 @@ def _find_frontend_index() -> Path | None:
     then the repo's frontend/dist/ (editable install)."""
     here = Path(__file__).resolve().parent
     candidates = [
-        here / "_frontend" / "index.html",                                # wheel install
-        here.parent.parent / "frontend" / "dist" / "index.html",          # editable dev install
+        here / "_frontend" / "index.html",  # wheel install
+        here.parent.parent / "frontend" / "dist" / "index.html",  # editable dev install
     ]
     for c in candidates:
         if c.exists():
@@ -157,9 +157,13 @@ class Api:
                 "skipped": r.skipped,
                 "errors": r.errors,
                 "notes": [
-                    {"note_id": n.note_id, "title": n.title,
-                     "status": n.status, "file_path": n.file_path,
-                     "error": n.error}
+                    {
+                        "note_id": n.note_id,
+                        "title": n.title,
+                        "status": n.status,
+                        "file_path": n.file_path,
+                        "error": n.error,
+                    }
                     for n in r.notes
                 ],
             }
@@ -201,37 +205,43 @@ class Api:
                 for note in r.notes:
                     if is_cancelled():
                         return
-                    emit({
-                        "type": "note",
+                    emit(
+                        {
+                            "type": "note",
+                            "sync_id": "",
+                            "folder_id": r.folder_id,
+                            "status": note.status,
+                            "note_id": note.note_id,
+                            "title": note.title,
+                            "file_path": note.file_path,
+                            "error": note.error,
+                        }
+                    )
+                emit(
+                    {
+                        "type": "folder_done",
                         "sync_id": "",
                         "folder_id": r.folder_id,
-                        "status": note.status,
-                        "note_id": note.note_id,
-                        "title": note.title,
-                        "file_path": note.file_path,
-                        "error": note.error,
-                    })
-                emit({
-                    "type": "folder_done",
-                    "sync_id": "",
-                    "folder_id": r.folder_id,
-                    "folder_name": r.folder_name,
-                    "written": r.written,
-                    "skipped": r.skipped,
-                    "errors": r.errors,
-                })
+                        "folder_name": r.folder_name,
+                        "written": r.written,
+                        "skipped": r.skipped,
+                        "errors": r.errors,
+                    }
+                )
                 written += r.written
                 skipped += r.skipped
                 errors += r.errors
 
-            emit({
-                "type": "done",
-                "sync_id": "",
-                "written": written,
-                "skipped": skipped,
-                "errors": errors,
-                "elapsed_ms": int((time.time() - t0) * 1000),
-            })
+            emit(
+                {
+                    "type": "done",
+                    "sync_id": "",
+                    "written": written,
+                    "skipped": skipped,
+                    "errors": errors,
+                    "elapsed_ms": int((time.time() - t0) * 1000),
+                }
+            )
 
         return runner.start(task)
 
