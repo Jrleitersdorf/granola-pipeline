@@ -1,5 +1,4 @@
 """Tests for src/granola_sync/progress.py — threaded sync + JS callbacks."""
-import json
 import threading
 import time
 from unittest.mock import MagicMock

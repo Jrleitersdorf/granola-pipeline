@@ -1,7 +1,6 @@
 """Tests for src/granola_sync/mappings.py"""
 import json
-import os
-import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -35,7 +34,7 @@ def test_create_mapping_returns_dict(cfg):
 
 def test_create_mapping_persists(cfg):
     create_mapping("fol_aaa", "CS101", "/tmp/notes", config_path=cfg)
-    data = json.loads(open(cfg).read())
+    data = json.loads(Path(cfg).read_text())
     assert len(data["mappings"]) == 1
     assert data["mappings"][0]["folder_id"] == "fol_aaa"
 

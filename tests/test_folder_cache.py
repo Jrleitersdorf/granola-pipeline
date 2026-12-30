@@ -1,5 +1,6 @@
 """Tests for src/granola_sync/folder_cache.py"""
 import json
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
@@ -51,7 +52,7 @@ def test_save_writes_folders_and_timestamp(cache_file):
     refreshed_at = save_folder_cache(folders, cache_file)
     assert isinstance(refreshed_at, str) and len(refreshed_at) > 0
 
-    raw = json.loads(open(cache_file).read())
+    raw = json.loads(Path(cache_file).read_text())
     assert raw["folders"] == folders
     assert raw["refreshed_at"] == refreshed_at
 
