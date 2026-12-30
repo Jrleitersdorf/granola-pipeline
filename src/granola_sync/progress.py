@@ -15,8 +15,7 @@ from __future__ import annotations
 import json
 import threading
 import uuid
-from typing import Callable
-
+from collections.abc import Callable
 
 _JS_HANDLER = "window.granolaSync && window.granolaSync.onSyncProgress"
 
@@ -61,7 +60,7 @@ class SyncProgressRunner:
                     task(emit, is_cancelled=cancel.is_set)
                 else:
                     task(emit)
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - reported to the UI as an error event
                 emit({"type": "error", "sync_id": sync_id, "message": str(exc)})
             finally:
                 with self._lock:

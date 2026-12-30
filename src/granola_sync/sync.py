@@ -38,9 +38,8 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from .granola_client import GranolaClient
-from .mappings import get_api_key, list_mappings, _DEFAULT_CONFIG_PATH
-from .state import load_state, save_state, is_synced, mark_synced, _DEFAULT_STATE_PATH
-
+from .mappings import _DEFAULT_CONFIG_PATH, get_api_key, list_mappings
+from .state import _DEFAULT_STATE_PATH, is_synced, load_state, mark_synced, save_state
 
 # ------------------------------------------------------------------
 # Note → Markdown conversion
@@ -66,7 +65,7 @@ def _ts_to_seconds(ts: str) -> float | None:
         from datetime import datetime, timezone
         dt = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
         return dt.timestamp()
-    except Exception:
+    except (TypeError, ValueError):
         return None
 
 
@@ -89,9 +88,12 @@ def _format_lecture(items: list[dict]) -> str:
         start = _ts_to_seconds(item.get("start_time", ""))
         end   = _ts_to_seconds(item.get("end_time", ""))
 
-        if prev_end is not None and start is not None:
-            if start - prev_end >= _PARAGRAPH_GAP_SECONDS:
-                paragraphs.append([])
+        if (
+            prev_end is not None
+            and start is not None
+            and start - prev_end >= _PARAGRAPH_GAP_SECONDS
+        ):
+            paragraphs.append([])
 
         paragraphs[-1].append(text)
         if end is not None:
@@ -341,7 +343,7 @@ def _sync_one_folder(
                 )
             )
 
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - one bad note must not stop the sync
             result.notes.append(
                 NoteResult(
                     note_id=note_id,

@@ -1,20 +1,16 @@
 """Tests for src/granola_sync/sync.py"""
-import os
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 
 from granola_sync.granola_client import GranolaAPIError
 from granola_sync.sync import (
-    FolderSyncResult,
-    NoteResult,
     _format_transcript,
     _note_filename,
     _sanitize_filename,
     _sync_one_folder,
     note_to_markdown,
 )
-
 
 # ---------------------------------------------------------------------------
 # _sanitize_filename

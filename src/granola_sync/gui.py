@@ -13,21 +13,20 @@ from __future__ import annotations
 
 import threading
 import tkinter as tk
+from datetime import datetime, timezone
 from tkinter import filedialog, messagebox, ttk
 
-from datetime import datetime, timezone
-
+from .folder_cache import load_folder_cache, refresh_folder_cache
 from .granola_client import GranolaClient
 from .mappings import (
     create_mapping,
-    list_mappings,
-    get_mapping,
-    update_mapping,
     delete_mapping,
     get_api_key,
+    get_mapping,
+    list_mappings,
     set_api_key,
+    update_mapping,
 )
-from .folder_cache import load_folder_cache, refresh_folder_cache
 from .sync import sync_all, sync_dry_run
 
 
@@ -63,15 +62,15 @@ def _run_in_thread(fn, on_done=None):
         result, error = None, None
         try:
             result = fn()
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - passed on to on_done
             error = exc
         if on_done:
-            root = tk._default_root  # noqa: SLF001
+            root = tk._default_root
             if root:
                 try:
                     root.after(0, lambda: on_done(result, error))
-                except Exception:
-                    pass  # window was closed before the thread finished
+                except Exception:  # noqa: BLE001, S110 - window closed before the thread finished
+                    pass
     t = threading.Thread(target=target, daemon=True)
     t.start()
 
@@ -81,7 +80,7 @@ def _run_in_thread(fn, on_done=None):
 # ---------------------------------------------------------------------------
 
 class SetupTab(ttk.Frame):
-    def __init__(self, parent, app: "App"):
+    def __init__(self, parent, app: App):
         super().__init__(parent, padding=16)
         self.app = app
         self._build()
@@ -212,7 +211,7 @@ class SetupTab(ttk.Frame):
 # ---------------------------------------------------------------------------
 
 class MappingsTab(ttk.Frame):
-    def __init__(self, parent, app: "App"):
+    def __init__(self, parent, app: App):
         super().__init__(parent, padding=16)
         self.app = app
         self._build()
@@ -368,7 +367,7 @@ class AddMappingDialog(tk.Toplevel):
 # ---------------------------------------------------------------------------
 
 class SyncTab(ttk.Frame):
-    def __init__(self, parent, app: "App"):
+    def __init__(self, parent, app: App):
         super().__init__(parent, padding=16)
         self.app = app
         self._build()

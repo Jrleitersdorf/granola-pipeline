@@ -8,7 +8,7 @@ Auth: Authorization: Bearer <api_key>
 from __future__ import annotations
 
 import time
-from typing import Iterator
+from collections.abc import Iterator
 
 import requests
 
@@ -88,8 +88,7 @@ class GranolaClient:
             if cursor:
                 params["cursor"] = cursor
             data = self._get("/v1/notes", params)
-            for note in data.get("notes", []):
-                yield note
+            yield from data.get("notes", [])
             if not data.get("hasMore"):
                 break
             cursor = data.get("cursor")

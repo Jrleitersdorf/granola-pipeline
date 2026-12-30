@@ -35,9 +35,11 @@ def _make_resp(status, body=None, json_data=None):
 
 
 def test_get_raises_on_4xx(client):
-    with patch.object(client._session, "get", return_value=_make_resp(401, "Unauthorized")):
-        with pytest.raises(GranolaAPIError) as exc_info:
-            client._get("/v1/notes")
+    with (
+        patch.object(client._session, "get", return_value=_make_resp(401, "Unauthorized")),
+        pytest.raises(GranolaAPIError) as exc_info,
+    ):
+        client._get("/v1/notes")
     assert exc_info.value.status_code == 401
 
 
@@ -56,9 +58,11 @@ def test_get_retries_once_on_429(client):
 
 
 def test_get_raises_after_persistent_429(client):
-    with patch.object(client._session, "get", return_value=_make_resp(429, "still limited")):
-        with pytest.raises(GranolaAPIError) as exc_info:
-            client._get("/v1/notes")
+    with (
+        patch.object(client._session, "get", return_value=_make_resp(429, "still limited")),
+        pytest.raises(GranolaAPIError) as exc_info,
+    ):
+        client._get("/v1/notes")
     assert exc_info.value.status_code == 429
 
 
@@ -121,9 +125,11 @@ def test_list_folders_deduplicates(client):
             {"id": "fol_aaa", "object": "folder", "name": "CS101"},  # duplicate
         ]},
     }
-    with patch.object(client, "iter_notes", return_value=iter(summaries)):
-        with patch.object(client, "get_note", side_effect=lambda nid, **kw: full_notes[nid]):
-            folders = client.list_folders()
+    with (
+        patch.object(client, "iter_notes", return_value=iter(summaries)),
+        patch.object(client, "get_note", side_effect=lambda nid, **kw: full_notes[nid]),
+    ):
+        folders = client.list_folders()
     assert len(folders) == 2
     ids = {f["id"] for f in folders}
     assert ids == {"fol_aaa", "fol_bbb"}
@@ -137,9 +143,11 @@ def test_list_folders_empty_when_no_notes(client):
 def test_list_folders_skips_notes_with_no_folders(client):
     summaries = [{"id": "not_1"}]
     full_note = {"id": "not_1", "folder_membership": []}
-    with patch.object(client, "iter_notes", return_value=iter(summaries)):
-        with patch.object(client, "get_note", return_value=full_note):
-            assert client.list_folders() == []
+    with (
+        patch.object(client, "iter_notes", return_value=iter(summaries)),
+        patch.object(client, "get_note", return_value=full_note),
+    ):
+        assert client.list_folders() == []
 
 
 # ---------------------------------------------------------------------------
@@ -153,16 +161,20 @@ def test_list_notes_in_folder_filters_correctly(client):
         "not_2": {"id": "not_2", "folder_membership": [{"id": "fol_bbb"}]},
         "not_3": {"id": "not_3", "folder_membership": [{"id": "fol_aaa"}, {"id": "fol_bbb"}]},
     }
-    with patch.object(client, "iter_notes", return_value=iter(summaries)):
-        with patch.object(client, "get_note", side_effect=lambda nid, **kw: full_notes[nid]):
-            result = list(client.list_notes_in_folder("fol_aaa"))
+    with (
+        patch.object(client, "iter_notes", return_value=iter(summaries)),
+        patch.object(client, "get_note", side_effect=lambda nid, **kw: full_notes[nid]),
+    ):
+        result = list(client.list_notes_in_folder("fol_aaa"))
     assert [n["id"] for n in result] == ["not_1", "not_3"]
 
 
 def test_list_notes_in_folder_empty_result(client):
     summaries = [{"id": "not_1"}]
     full_note = {"id": "not_1", "folder_membership": [{"id": "fol_bbb"}]}
-    with patch.object(client, "iter_notes", return_value=iter(summaries)):
-        with patch.object(client, "get_note", return_value=full_note):
-            result = list(client.list_notes_in_folder("fol_aaa"))
+    with (
+        patch.object(client, "iter_notes", return_value=iter(summaries)),
+        patch.object(client, "get_note", return_value=full_note),
+    ):
+        result = list(client.list_notes_in_folder("fol_aaa"))
     assert result == []

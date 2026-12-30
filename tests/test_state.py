@@ -1,5 +1,6 @@
 """Tests for src/granola_sync/state.py"""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -45,4 +46,4 @@ def test_is_synced_missing_note(state_file):
 def test_save_state_creates_parent_dirs(tmp_path):
     nested = str(tmp_path / "a" / "b" / ".state.json")
     save_state({"not_x": "2026-01-01T00:00:00Z"}, nested)
-    assert json.loads(open(nested).read()) == {"not_x": "2026-01-01T00:00:00Z"}
+    assert json.loads(Path(nested).read_text()) == {"not_x": "2026-01-01T00:00:00Z"}
