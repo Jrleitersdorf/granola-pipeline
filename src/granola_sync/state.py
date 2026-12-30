@@ -29,9 +29,7 @@ def load_state(state_path: str = _DEFAULT_STATE_PATH) -> dict[str, str]:
         return json.load(f)
 
 
-def save_state(
-    state: dict[str, str], state_path: str = _DEFAULT_STATE_PATH
-) -> None:
+def save_state(state: dict[str, str], state_path: str = _DEFAULT_STATE_PATH) -> None:
     """Persist the state dict to disk."""
     os.makedirs(os.path.dirname(os.path.abspath(state_path)), exist_ok=True)
     with open(state_path, "w", encoding="utf-8") as f:
@@ -39,16 +37,12 @@ def save_state(
         f.write("\n")
 
 
-def is_synced(
-    note_id: str, updated_at: str, state: dict[str, str]
-) -> bool:
+def is_synced(note_id: str, updated_at: str, state: dict[str, str]) -> bool:
     """Return True if the note is already up-to-date in the local store."""
     return state.get(note_id) == updated_at
 
 
-def mark_synced(
-    note_id: str, updated_at: str, state: dict[str, str]
-) -> None:
+def mark_synced(note_id: str, updated_at: str, state: dict[str, str]) -> None:
     """
     Record that a note has been successfully synced.
 

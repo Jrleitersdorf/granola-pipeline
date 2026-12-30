@@ -47,14 +47,13 @@ class SyncProgressRunner:
         def emit(event: dict) -> None:
             payload = json.dumps(event)
             # JS guard so we don't crash if window.granolaSync isn't set up yet
-            self._window.evaluate_js(
-                f"if ({_JS_HANDLER}) {_JS_HANDLER}({payload});"
-            )
+            self._window.evaluate_js(f"if ({_JS_HANDLER}) {_JS_HANDLER}({payload});")
 
         def runner_target():
             try:
                 # Pass is_cancelled only if the task asks for it
                 import inspect
+
                 params = inspect.signature(task).parameters
                 if "is_cancelled" in params:
                     task(emit, is_cancelled=cancel.is_set)

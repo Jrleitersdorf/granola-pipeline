@@ -56,8 +56,10 @@ def _format_relative_time(iso_ts: str | None) -> str:
 # Helpers
 # ---------------------------------------------------------------------------
 
+
 def _run_in_thread(fn, on_done=None):
     """Run fn() in a background thread; call on_done(result, error) on the main thread."""
+
     def target():
         result, error = None, None
         try:
@@ -71,6 +73,7 @@ def _run_in_thread(fn, on_done=None):
                     root.after(0, lambda: on_done(result, error))
                 except Exception:  # noqa: BLE001, S110 - window closed before the thread finished
                     pass
+
     t = threading.Thread(target=target, daemon=True)
     t.start()
 
@@ -78,6 +81,7 @@ def _run_in_thread(fn, on_done=None):
 # ---------------------------------------------------------------------------
 # Setup Tab
 # ---------------------------------------------------------------------------
+
 
 class SetupTab(ttk.Frame):
     def __init__(self, parent, app: App):
@@ -102,11 +106,15 @@ class SetupTab(ttk.Frame):
 
         self._show_var = tk.BooleanVar(value=False)
         ttk.Checkbutton(
-            self, text="Show", variable=self._show_var,
+            self,
+            text="Show",
+            variable=self._show_var,
             command=lambda: key_entry.config(show="" if self._show_var.get() else "*"),
         ).grid(row=2, column=1)
 
-        ttk.Button(self, text="Save", command=self._save_key).grid(row=2, column=2, padx=(8, 0))
+        ttk.Button(self, text="Save", command=self._save_key).grid(
+            row=2, column=2, padx=(8, 0)
+        )
 
         ttk.Separator(self, orient="horizontal").grid(
             row=3, column=0, columnspan=3, sticky="ew", pady=16
@@ -184,7 +192,9 @@ class SetupTab(ttk.Frame):
             messagebox.showwarning("No API key", "Enter and save your API key first.")
             return
         self._discover_btn.config(state="disabled")
-        self._status_label.config(text="Refreshing folders from Granola…", foreground="gray")
+        self._status_label.config(
+            text="Refreshing folders from Granola…", foreground="gray"
+        )
         self._tree.delete(*self._tree.get_children())
 
         def fetch():
@@ -209,6 +219,7 @@ class SetupTab(ttk.Frame):
 # ---------------------------------------------------------------------------
 # Mappings Tab
 # ---------------------------------------------------------------------------
+
 
 class MappingsTab(ttk.Frame):
     def __init__(self, parent, app: App):
@@ -244,8 +255,12 @@ class MappingsTab(ttk.Frame):
         # Buttons
         btn_frame = ttk.Frame(self)
         btn_frame.grid(row=3, column=0, columnspan=4, sticky="w", pady=(8, 0))
-        ttk.Button(btn_frame, text="Add", command=self._add).pack(side="left", padx=(0, 6))
-        ttk.Button(btn_frame, text="Edit Path", command=self._edit).pack(side="left", padx=(0, 6))
+        ttk.Button(btn_frame, text="Add", command=self._add).pack(
+            side="left", padx=(0, 6)
+        )
+        ttk.Button(btn_frame, text="Edit Path", command=self._edit).pack(
+            side="left", padx=(0, 6)
+        )
         ttk.Button(btn_frame, text="Delete", command=self._delete).pack(side="left")
 
         self.columnconfigure(0, weight=1)
@@ -256,7 +271,8 @@ class MappingsTab(ttk.Frame):
         self._tree.delete(*self._tree.get_children())
         for m in list_mappings():
             self._tree.insert(
-                "", "end",
+                "",
+                "end",
                 iid=m["folder_id"],
                 values=(m["folder_id"], m.get("folder_name", ""), m["local_path"]),
             )
@@ -311,24 +327,38 @@ class AddMappingDialog(tk.Toplevel):
         frame = ttk.Frame(self, padding=16)
         frame.pack(fill="both", expand=True)
 
-        ttk.Label(frame, text="Granola Folder:").grid(row=0, column=0, sticky="w", pady=(0, 4))
+        ttk.Label(frame, text="Granola Folder:").grid(
+            row=0, column=0, sticky="w", pady=(0, 4)
+        )
         self._folder_var = tk.StringVar()
         names = [f"{f.get('name', '')}  ({f['id']})" for f in self._folders]
-        combo = ttk.Combobox(frame, textvariable=self._folder_var, values=names, width=40, state="readonly")
+        combo = ttk.Combobox(
+            frame,
+            textvariable=self._folder_var,
+            values=names,
+            width=40,
+            state="readonly",
+        )
         combo.grid(row=0, column=1, sticky="ew", pady=(0, 4))
         if names:
             combo.current(0)
 
-        ttk.Label(frame, text="Local Path:").grid(row=1, column=0, sticky="w", pady=(0, 4))
+        ttk.Label(frame, text="Local Path:").grid(
+            row=1, column=0, sticky="w", pady=(0, 4)
+        )
         path_frame = ttk.Frame(frame)
         path_frame.grid(row=1, column=1, sticky="ew", pady=(0, 12))
         self._path_var = tk.StringVar()
-        ttk.Entry(path_frame, textvariable=self._path_var, width=32).pack(side="left", padx=(0, 6))
+        ttk.Entry(path_frame, textvariable=self._path_var, width=32).pack(
+            side="left", padx=(0, 6)
+        )
         ttk.Button(path_frame, text="Browse…", command=self._browse).pack(side="left")
 
         btn_frame = ttk.Frame(frame)
         btn_frame.grid(row=2, column=0, columnspan=2, sticky="e")
-        ttk.Button(btn_frame, text="Cancel", command=self.destroy).pack(side="left", padx=(0, 6))
+        ttk.Button(btn_frame, text="Cancel", command=self.destroy).pack(
+            side="left", padx=(0, 6)
+        )
         ttk.Button(btn_frame, text="Save", command=self._save).pack(side="left")
 
         frame.columnconfigure(1, weight=1)
@@ -342,7 +372,9 @@ class AddMappingDialog(tk.Toplevel):
         raw = self._folder_var.get()
         local_path = self._path_var.get().strip()
         if not raw or not local_path:
-            messagebox.showwarning("Incomplete", "Please select a folder and a local path.")
+            messagebox.showwarning(
+                "Incomplete", "Please select a folder and a local path."
+            )
             return
         # Parse "Name  (fol_xxx)" back to id + name
         idx = next(
@@ -366,6 +398,7 @@ class AddMappingDialog(tk.Toplevel):
 # Sync Tab
 # ---------------------------------------------------------------------------
 
+
 class SyncTab(ttk.Frame):
     def __init__(self, parent, app: App):
         super().__init__(parent, padding=16)
@@ -384,7 +417,9 @@ class SyncTab(ttk.Frame):
 
         btn_frame = ttk.Frame(self)
         btn_frame.grid(row=2, column=0, columnspan=2, sticky="w", pady=(0, 10))
-        self._dry_btn = ttk.Button(btn_frame, text="Dry Run (preview)", command=self._dry_run)
+        self._dry_btn = ttk.Button(
+            btn_frame, text="Dry Run (preview)", command=self._dry_run
+        )
         self._dry_btn.pack(side="left", padx=(0, 8))
         self._sync_btn = ttk.Button(btn_frame, text="Sync Now", command=self._sync)
         self._sync_btn.pack(side="left")
@@ -392,8 +427,9 @@ class SyncTab(ttk.Frame):
         self._status = ttk.Label(self, text="", foreground="gray")
         self._status.grid(row=3, column=0, columnspan=2, sticky="w", pady=(0, 6))
 
-        self._log = tk.Text(self, width=70, height=20, state="disabled", wrap="word",
-                            font=("Menlo", 11))
+        self._log = tk.Text(
+            self, width=70, height=20, state="disabled", wrap="word", font=("Menlo", 11)
+        )
         self._log.grid(row=4, column=0, sticky="nsew")
         sb = ttk.Scrollbar(self, orient="vertical", command=self._log.yview)
         self._log.configure(yscrollcommand=sb.set)
@@ -438,7 +474,7 @@ class SyncTab(ttk.Frame):
                 return
 
             total_written = total_skipped = total_errors = 0
-            for r in (results or []):
+            for r in results or []:
                 self._log_write(f"\n📁  {r.folder_name}  →  {r.local_path}\n")
                 for n in r.notes:
                     if n.status == "written":
@@ -477,6 +513,7 @@ class SyncTab(ttk.Frame):
 # Main App
 # ---------------------------------------------------------------------------
 
+
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -499,10 +536,7 @@ class App(tk.Tk):
         notebook.add(self._sync_tab, text="  Sync  ")
 
         # Refresh mappings table whenever that tab is selected
-        notebook.bind(
-            "<<NotebookTabChanged>>",
-            lambda _: self._mappings_tab._refresh()
-        )
+        notebook.bind("<<NotebookTabChanged>>", lambda _: self._mappings_tab._refresh())
 
 
 def main():

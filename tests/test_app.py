@@ -1,4 +1,5 @@
 """Tests for src/granola_sync/app.py — the JS↔Python bridge."""
+
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -17,10 +18,12 @@ def api():
 # get_version
 # ---------------------------------------------------------------------------
 
+
 def test_get_version_returns_string(api):
     v = api.get_version()
     assert isinstance(v, str) and len(v) > 0
-    assert v.count(".") >= 2          # x.y.z
+    assert v.count(".") >= 2  # x.y.z
+
 
 def test_find_frontend_index_editable_path_lands_inside_repo(tmp_path, monkeypatch):
     """
@@ -45,14 +48,14 @@ def test_find_frontend_index_editable_path_lands_inside_repo(tmp_path, monkeypat
     found = app_module._find_frontend_index()
     assert found is not None, "helper returned None — path math is wrong"
     assert found == frontend_index, (
-        f"editable-install candidate resolved to {found}, "
-        f"expected {frontend_index}"
+        f"editable-install candidate resolved to {found}, expected {frontend_index}"
     )
 
 
 # ---------------------------------------------------------------------------
 # API key
 # ---------------------------------------------------------------------------
+
 
 def test_set_and_get_api_key_roundtrip(api, tmp_path, monkeypatch):
     cfg = tmp_path / "config.json"
@@ -66,9 +69,11 @@ def test_set_and_get_api_key_roundtrip(api, tmp_path, monkeypatch):
 # Folder cache
 # ---------------------------------------------------------------------------
 
+
 def test_load_cached_folders_empty_when_missing(api, tmp_path, monkeypatch):
-    monkeypatch.setattr("granola_sync.folder_cache._DEFAULT_CACHE_PATH",
-                        str(tmp_path / ".folders.json"))
+    monkeypatch.setattr(
+        "granola_sync.folder_cache._DEFAULT_CACHE_PATH", str(tmp_path / ".folders.json")
+    )
     result = api.load_cached_folders()
     assert result == {"folders": [], "refreshed_at": None}
 
@@ -76,8 +81,9 @@ def test_load_cached_folders_empty_when_missing(api, tmp_path, monkeypatch):
 def test_refresh_folders_calls_client_and_saves(api, tmp_path, monkeypatch):
     cache = tmp_path / ".folders.json"
     monkeypatch.setattr("granola_sync.folder_cache._DEFAULT_CACHE_PATH", str(cache))
-    monkeypatch.setattr("granola_sync.mappings._DEFAULT_CONFIG_PATH",
-                        str(tmp_path / "config.json"))
+    monkeypatch.setattr(
+        "granola_sync.mappings._DEFAULT_CONFIG_PATH", str(tmp_path / "config.json")
+    )
     api.set_api_key("grn_testkey")
 
     folders = [{"id": "fol_x", "object": "folder", "name": "CS101"}]
@@ -90,8 +96,9 @@ def test_refresh_folders_calls_client_and_saves(api, tmp_path, monkeypatch):
 
 
 def test_refresh_folders_no_api_key_raises(api, tmp_path, monkeypatch):
-    monkeypatch.setattr("granola_sync.mappings._DEFAULT_CONFIG_PATH",
-                        str(tmp_path / "config.json"))
+    monkeypatch.setattr(
+        "granola_sync.mappings._DEFAULT_CONFIG_PATH", str(tmp_path / "config.json")
+    )
     with pytest.raises(RuntimeError, match="No API key"):
         api.refresh_folders()
 
@@ -99,6 +106,7 @@ def test_refresh_folders_no_api_key_raises(api, tmp_path, monkeypatch):
 # ---------------------------------------------------------------------------
 # Mappings
 # ---------------------------------------------------------------------------
+
 
 def test_list_create_update_delete_mapping(api, tmp_path, monkeypatch):
     cfg = tmp_path / "config.json"
@@ -117,16 +125,19 @@ def test_list_create_update_delete_mapping(api, tmp_path, monkeypatch):
 
 
 def test_create_mapping_accepts_extract(api, tmp_path, monkeypatch):
-    monkeypatch.setattr("granola_sync.mappings._DEFAULT_CONFIG_PATH",
-                        str(tmp_path / "config.json"))
-    m = api.create_mapping("fol_a", "CS101", str(tmp_path / "CS101"),
-                           extract="transcript")
+    monkeypatch.setattr(
+        "granola_sync.mappings._DEFAULT_CONFIG_PATH", str(tmp_path / "config.json")
+    )
+    m = api.create_mapping(
+        "fol_a", "CS101", str(tmp_path / "CS101"), extract="transcript"
+    )
     assert m["extract"] == "transcript"
 
 
 # ---------------------------------------------------------------------------
 # pick_folder
 # ---------------------------------------------------------------------------
+
 
 def test_pick_folder_returns_path(api):
     fake_window = MagicMock()
@@ -152,6 +163,7 @@ def test_pick_folder_no_window_returns_none(api):
 # Sync
 # ---------------------------------------------------------------------------
 
+
 def test_sync_dry_run_returns_serializable_results(api, tmp_path, monkeypatch):
     cfg = tmp_path / "config.json"
     monkeypatch.setattr("granola_sync.mappings._DEFAULT_CONFIG_PATH", str(cfg))
@@ -162,8 +174,9 @@ def test_sync_dry_run_returns_serializable_results(api, tmp_path, monkeypatch):
 def test_start_sync_returns_sync_id_and_streams_done(api, tmp_path, monkeypatch):
     cfg = tmp_path / "config.json"
     monkeypatch.setattr("granola_sync.mappings._DEFAULT_CONFIG_PATH", str(cfg))
-    monkeypatch.setattr("granola_sync.state._DEFAULT_STATE_PATH",
-                        str(tmp_path / ".state.json"))
+    monkeypatch.setattr(
+        "granola_sync.state._DEFAULT_STATE_PATH", str(tmp_path / ".state.json")
+    )
     api.set_api_key("grn_testkey")
     fake_window = MagicMock()
     with patch.object(webview, "windows", [fake_window]):
@@ -172,10 +185,12 @@ def test_start_sync_returns_sync_id_and_streams_done(api, tmp_path, monkeypatch)
 
     # The runner should have emitted a 'done' event with 0 counts
     import time
+
     deadline = time.time() + 2.0
     while time.time() < deadline:
-        if any('"type": "done"' in c[0][0]
-               for c in fake_window.evaluate_js.call_args_list):
+        if any(
+            '"type": "done"' in c[0][0] for c in fake_window.evaluate_js.call_args_list
+        ):
             return
         time.sleep(0.02)
     pytest.fail("sync 'done' event was not emitted in 2s")

@@ -1,4 +1,5 @@
 """Tests for src/granola_sync/mappings.py"""
+
 import json
 from pathlib import Path
 
@@ -24,6 +25,7 @@ def cfg(tmp_path):
 # ---------------------------------------------------------------------------
 # create_mapping
 # ---------------------------------------------------------------------------
+
 
 def test_create_mapping_returns_dict(cfg):
     m = create_mapping("fol_aaa", "CS101", "/tmp/notes", config_path=cfg)
@@ -55,6 +57,7 @@ def test_create_multiple_mappings(cfg):
 # list_mappings
 # ---------------------------------------------------------------------------
 
+
 def test_list_mappings_empty_when_no_file(cfg):
     assert list_mappings(config_path=cfg) == []
 
@@ -68,6 +71,7 @@ def test_list_mappings_empty_when_file_has_no_key(cfg):
 # ---------------------------------------------------------------------------
 # get_mapping
 # ---------------------------------------------------------------------------
+
 
 def test_get_mapping_found(cfg):
     create_mapping("fol_aaa", "CS101", "/tmp/a", config_path=cfg)
@@ -83,6 +87,7 @@ def test_get_mapping_not_found_returns_none(cfg):
 # ---------------------------------------------------------------------------
 # update_mapping
 # ---------------------------------------------------------------------------
+
 
 def test_update_mapping_local_path(cfg):
     create_mapping("fol_aaa", "CS101", "/tmp/old", config_path=cfg)
@@ -105,6 +110,7 @@ def test_update_mapping_not_found_raises(cfg):
 # ---------------------------------------------------------------------------
 # delete_mapping
 # ---------------------------------------------------------------------------
+
 
 def test_delete_mapping_returns_true(cfg):
     create_mapping("fol_aaa", "CS101", "/tmp/a", config_path=cfg)
@@ -129,6 +135,7 @@ def test_delete_mapping_preserves_others(cfg):
 # API key helpers
 # ---------------------------------------------------------------------------
 
+
 def test_set_and_get_api_key(cfg):
     set_api_key("grn_testkey", config_path=cfg)
     assert get_api_key(config_path=cfg) == "grn_testkey"
@@ -148,21 +155,24 @@ def test_create_mapping_preserves_api_key(cfg):
 # extract field (v2.1)
 # ---------------------------------------------------------------------------
 
+
 def test_create_mapping_defaults_extract_to_both(cfg):
     m = create_mapping("fol_aaa", "CS101", "/tmp/notes", config_path=cfg)
     assert m["extract"] == "both"
 
 
 def test_create_mapping_accepts_explicit_extract(cfg):
-    m = create_mapping("fol_aaa", "CS101", "/tmp/notes",
-                       extract="ai_notes", config_path=cfg)
+    m = create_mapping(
+        "fol_aaa", "CS101", "/tmp/notes", extract="ai_notes", config_path=cfg
+    )
     assert m["extract"] == "ai_notes"
 
 
 def test_create_mapping_rejects_invalid_extract(cfg):
     with pytest.raises(ValueError, match="extract"):
-        create_mapping("fol_aaa", "CS101", "/tmp/notes",
-                       extract="bogus", config_path=cfg)
+        create_mapping(
+            "fol_aaa", "CS101", "/tmp/notes", extract="bogus", config_path=cfg
+        )
 
 
 def test_update_mapping_can_change_extract(cfg):
@@ -174,12 +184,20 @@ def test_update_mapping_can_change_extract(cfg):
 def test_load_pre_v2_mapping_defaults_extract(cfg):
     """Mappings written by V1 (no extract field) must load as 'both'."""
     import json
+
     with open(cfg, "w") as f:
-        json.dump({
-            "mappings": [
-                {"folder_id": "fol_old", "folder_name": "Old", "local_path": "/tmp/x"}
-            ]
-        }, f)
+        json.dump(
+            {
+                "mappings": [
+                    {
+                        "folder_id": "fol_old",
+                        "folder_name": "Old",
+                        "local_path": "/tmp/x",
+                    }
+                ]
+            },
+            f,
+        )
     m = get_mapping("fol_old", config_path=cfg)
     assert m["extract"] == "both"
 

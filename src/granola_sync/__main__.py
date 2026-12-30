@@ -16,16 +16,18 @@ def main() -> None:
         "--frontend-url",
         default=None,
         help="Load the frontend from this URL (e.g. http://localhost:5173 "
-             "during development). Defaults to the bundled frontend/dist.",
+        "during development). Defaults to the bundled frontend/dist.",
     )
     args = parser.parse_args()
 
     if args.tkinter:
         from .gui import main as gui_main
+
         gui_main()
         return
 
     from .app import launch
+
     launch(dev_url=args.frontend_url)
 
 

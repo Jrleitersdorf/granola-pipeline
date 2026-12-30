@@ -1,4 +1,5 @@
 """Tests for src/granola_sync/state.py"""
+
 import json
 from pathlib import Path
 

@@ -45,6 +45,7 @@ from .state import _DEFAULT_STATE_PATH, is_synced, load_state, mark_synced, save
 # Note → Markdown conversion
 # ------------------------------------------------------------------
 
+
 def _sanitize_filename(name: str) -> str:
     """Replace characters not allowed in filenames and strip edge whitespace/dashes."""
     # Also replace newlines/tabs that can appear in Granola note titles
@@ -63,6 +64,7 @@ def _ts_to_seconds(ts: str) -> float | None:
     """Parse an ISO-8601 UTC timestamp to seconds-since-epoch, or None on error."""
     try:
         from datetime import datetime, timezone
+
         dt = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
         return dt.timestamp()
     except (TypeError, ValueError):
@@ -86,7 +88,7 @@ def _format_lecture(items: list[dict]) -> str:
         if not text:
             continue
         start = _ts_to_seconds(item.get("start_time", ""))
-        end   = _ts_to_seconds(item.get("end_time", ""))
+        end = _ts_to_seconds(item.get("end_time", ""))
 
         if (
             prev_end is not None
@@ -110,12 +112,15 @@ def _format_conversation(items: list[dict]) -> str:
     Consecutive utterances from the same speaker are merged into one block.
     The local microphone without a diarization label is shown as **You**.
     """
+
     def _label(item: dict) -> str:
         sp = item.get("speaker", {})
         dl = sp.get("diarization_label")
         if dl:
             return dl
-        return "You" if sp.get("source") == "microphone" else sp.get("source", "Speaker")
+        return (
+            "You" if sp.get("source") == "microphone" else sp.get("source", "Speaker")
+        )
 
     # Merge consecutive same-speaker runs
     runs: list[tuple[str, list[str]]] = []
@@ -151,9 +156,7 @@ def _format_transcript(transcript: list[dict] | None) -> str:
     if not items:
         return "_No transcript available._"
 
-    has_diarization = any(
-        i.get("speaker", {}).get("diarization_label") for i in items
-    )
+    has_diarization = any(i.get("speaker", {}).get("diarization_label") for i in items)
 
     if has_diarization:
         return _format_conversation(items)
@@ -203,7 +206,9 @@ def note_to_markdown(note: dict, *, extract: str = "both") -> str:
     parts = [header]
 
     if extract in ("both", "ai_notes"):
-        summary_md = (note.get("summary_markdown") or note.get("summary_text") or "").strip()
+        summary_md = (
+            note.get("summary_markdown") or note.get("summary_text") or ""
+        ).strip()
         summary_section = summary_md if summary_md else "_No notes available._"
         parts.append(f"\n## Notes\n\n{summary_section}\n")
 
@@ -228,6 +233,7 @@ def _note_filename(note: dict) -> str:
 # ------------------------------------------------------------------
 # Result type
 # ------------------------------------------------------------------
+
 
 @dataclass
 class NoteResult:
@@ -261,6 +267,7 @@ class FolderSyncResult:
 # ------------------------------------------------------------------
 # Core sync helpers
 # ------------------------------------------------------------------
+
 
 def _resolve_client(
     client: GranolaClient | None,
@@ -359,6 +366,7 @@ def _sync_one_folder(
 # ------------------------------------------------------------------
 # Public API
 # ------------------------------------------------------------------
+
 
 def sync_folder(
     folder_id: str,
