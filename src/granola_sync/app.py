@@ -33,7 +33,6 @@ from .mappings import (
 from .progress import SyncProgressRunner
 from .sync import sync_all, sync_dry_run, sync_folder
 
-
 _PACKAGE_NAME = "granola_sync"
 
 

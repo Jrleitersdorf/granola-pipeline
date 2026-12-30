@@ -23,41 +23,37 @@ Quick start::
         print(f"{r.folder_name}: {r.written} written, {r.skipped} skipped, {r.errors} errors")
 """
 
-from .granola_client import GranolaClient, GranolaAPIError
-
-from .mappings import (
-    create_mapping,
-    list_mappings,
-    get_mapping,
-    update_mapping,
-    delete_mapping,
-    get_api_key,
-    set_api_key,
-)
-
-from .state import (
-    load_state,
-    save_state,
-    is_synced,
-    mark_synced,
-)
-
 from .folder_cache import (
     load_folder_cache,
-    save_folder_cache,
     refresh_folder_cache,
+    save_folder_cache,
 )
-
+from .granola_client import GranolaAPIError, GranolaClient
+from .mappings import (
+    create_mapping,
+    delete_mapping,
+    get_api_key,
+    get_mapping,
+    list_mappings,
+    set_api_key,
+    update_mapping,
+)
+from .state import (
+    is_synced,
+    load_state,
+    mark_synced,
+    save_state,
+)
 from .sync import (
-    sync_all,
-    sync_folder,
-    sync_dry_run,
-    note_to_markdown,
     FolderSyncResult,
     NoteResult,
+    note_to_markdown,
+    sync_all,
+    sync_dry_run,
+    sync_folder,
 )
 
-__all__ = [
+__all__ = [  # noqa: RUF022 - grouped by topic
     # Client
     "GranolaClient",
     "GranolaAPIError",
