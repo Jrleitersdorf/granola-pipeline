@@ -135,9 +135,7 @@ Lint and format: `ruff check .` and `ruff format .` from the root for Python, `n
 ## Setup
 
 ```bash
-pip install -r requirements.txt    # quick install
-# OR for proper package install (enables `import granola_sync` from anywhere):
-pip install -e .
+pip install -e .            # add '.[dev]' for pytest and Ruff
 
 cp config.example.json config.json
 # Edit config.json: add your API key (Granola desktop → Settings → API)
