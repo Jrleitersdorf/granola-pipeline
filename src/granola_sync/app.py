@@ -132,13 +132,14 @@ class Api:
         if not webview.windows:
             return None
         result = webview.windows[0].create_file_dialog(
-            webview.FOLDER_DIALOG,
+            # FileDialog.FOLDER replaces this, but only exists from pywebview 6.
+            webview.FOLDER_DIALOG,  # pyright: ignore[reportArgumentType]
             allow_multiple=False,
         )
         if not result:
             return None
         # create_file_dialog returns a tuple of strings
-        return result[0] if isinstance(result, (list, tuple)) else result
+        return result if isinstance(result, str) else result[0]
 
     # ---------- Sync ----------
 
