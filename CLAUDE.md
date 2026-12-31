@@ -132,6 +132,8 @@ The React frontend lives in `frontend/`. For development: `cd frontend && npm ru
 
 Lint and format: `ruff check .` and `ruff format .` from the root for Python, `npm run lint` and `npm run format` in `frontend/` for TypeScript.
 
+Types: `pyright` from the root for Python; `npm run build` in `frontend/` type checks the TypeScript in strict mode.
+
 ## Setup
 
 ```bash
