@@ -67,10 +67,11 @@ def _run_in_thread(fn, on_done=None):
         except Exception as exc:  # noqa: BLE001 - passed on to on_done
             error = exc
         if on_done:
-            root = tk._default_root
+            callback = on_done
+            root = tk._default_root  # pyright: ignore[reportAttributeAccessIssue]
             if root:
                 try:
-                    root.after(0, lambda: on_done(result, error))
+                    root.after(0, lambda: callback(result, error))
                 except Exception:  # noqa: BLE001, S110 - window closed before the thread finished
                     pass
 
